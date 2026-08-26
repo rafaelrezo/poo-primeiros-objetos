@@ -1,19 +1,26 @@
 #include "sensor_nivel.hpp"
-
 #include <sstream>
 
-namespace {
 std::string formatarValor(double valor) {
-    std::ostringstream saida;
-    saida << valor;
-    return saida.str();
+    std::ostringstream out;
+    out << valor;
+    return out.str();
 }
-}  // namespace
 
-SensorNivel::SensorNivel(std::string tagInicial, double valorInicial)
-   : tag(tagInicial), valor(valorInicial) {
+SensorNivel::SensorNivel(
+    std::string tagInicial,
+    double valorInicial,
+    std::string unidadeInicial
+)
+    : tag(tagInicial),
+      valor(valorInicial),
+      unidade(unidadeInicial) {
 }
 
 std::string SensorNivel::resumo() const {
-       return tag + ": " + formatarValor(valor);
+    if (unidade.empty()) {
+        return tag + ": " + formatarValor(valor);
+    }
+
+    return tag + ": " + formatarValor(valor) + " " + unidade;
 }

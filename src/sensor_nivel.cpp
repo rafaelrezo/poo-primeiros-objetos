@@ -1,25 +1,21 @@
 #include "sensor_nivel.hpp"
-
 #include <sstream>
 
 namespace {
-std::string formatarValor(double valor) {
-    std::ostringstream saida;
-    saida << valor;
-    return saida.str();
+    std::string formatarValor(double v) {
+        std::ostringstream ss;
+        ss << v;
+        return ss.str();
+    }
 }
-}  // namespace
 
-SensorNivel::SensorNivel(std::string tagInicial, double valorInicial)
-    : tag("TODO"), valor(0.0) {
-    // TODO etapa 01: inicialize os atributos com os parâmetros recebidos.
-    (void)tagInicial;
-    (void)valorInicial;
+SensorNivel::SensorNivel(std::string tagInicial, double valorInicial, std::string unidadeInicial)
+    : tag(tagInicial), valor(valorInicial), unidade(unidadeInicial) {
 }
 
 std::string SensorNivel::resumo() const {
-    // TODO etapa 01: devolva, por exemplo, "LT-101: 42.5".
-    // Use formatarValor(valor) para converter o número sem zeros extras.
-    (void)formatarValor;
-    return "TODO C++";
+    if (unidade.empty()) {
+        return tag + ": " + formatarValor(valor);
+    }
+    return tag + ": " + formatarValor(valor) + " " + unidade;
 }

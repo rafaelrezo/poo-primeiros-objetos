@@ -5,11 +5,18 @@
 
 class SensorNivel {
 public:
+    SensorNivel(
+        std::string tagInicial,
+        double valorInicial,
+        std::string unidadeInicial = ""
+    );
+
+    std::string resumo() const;
+
     std::string tag;
     double valor;
-
-    SensorNivel(std::string tagInicial, double valorInicial);
-    std::string resumo() const;
+    std::string unidade;
 };
 
 #endif
+
